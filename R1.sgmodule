@@ -1,16 +1,16 @@
 #!name=Siri 本机记忆 R1
-#!desc=Siri-LLM 1.7.0 · 本机状态、饮食多选、点餐卡与合计。保留 R1 数据，勿同时启用其他 Siri 模块。
+#!desc=Siri-LLM 1.7.0 · 问答默认不画图，实时天气检查引用。保留原配置和 R1 记忆。
 #!author=baby (upstream) / Local Memory R1
 #!system=ios
 #!category=AI
-#!version=1.7.0-local.3
-#!date=2026-12-20 12:33:56
+#!version=1.7.0-local.4
+#!date=2026-12-20 12:38:39
 
 [Script]
-LocalMemoryR1.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/eca26861f189b56a62bc3c7e5a4ec99260fb0f28/r1/request-04b2d99268b58aa5.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
-LocalMemoryR1.account = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/eca26861f189b56a62bc3c7e5a4ec99260fb0f28/r1/account-964d9dfb4c6dc700.js,timeout=30,engine=webview
-LocalMemoryR1.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/eca26861f189b56a62bc3c7e5a4ec99260fb0f28/r1/image-50bd40124c0ec8ea.js,binary-body-mode=1,timeout=30,engine=webview
-LocalMemoryR1.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/eca26861f189b56a62bc3c7e5a4ec99260fb0f28/r1/web-5f0018a4716cb2c8.js,requires-body=true,max-size=262144,timeout=70,engine=webview
+LocalMemoryR1.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/7355e2d0c426c36c37782466b7bca1c70eb30855/r1/request-c4e2199acd368e01.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
+LocalMemoryR1.account = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/7355e2d0c426c36c37782466b7bca1c70eb30855/r1/account-964d9dfb4c6dc700.js,timeout=30,engine=webview
+LocalMemoryR1.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/7355e2d0c426c36c37782466b7bca1c70eb30855/r1/image-50bd40124c0ec8ea.js,binary-body-mode=1,timeout=30,engine=webview
+LocalMemoryR1.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,script-path=https://raw.githubusercontent.com/62fjv2gc2c-arch/siri-local-memory-r1/7355e2d0c426c36c37782466b7bca1c70eb30855/r1/web-9f8f4fe58b29f48d.js,requires-body=true,max-size=262144,timeout=70,engine=webview
 
 [MITM]
 hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
